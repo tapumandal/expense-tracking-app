@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'com.google.gms.google-services'
 }
 
 android {
@@ -8,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId "com.expensetracking.messagereader"
-        minSdk 21
+        minSdk 26
         targetSdk 34
         versionCode 1
         versionName "1.0"
@@ -26,6 +27,14 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    
+    packagingOptions {
+        pickFirst '**/META-INF/DEPENDENCIES'
+        pickFirst '**/META-INF/LICENSE'
+        pickFirst '**/META-INF/LICENSE.txt'
+        pickFirst '**/META-INF/NOTICE'
+        pickFirst '**/META-INF/NOTICE.txt'
+    }
 }
 
 dependencies {
@@ -38,12 +47,12 @@ dependencies {
     implementation 'androidx.viewpager2:viewpager2:1.0.0'
     implementation 'androidx.fragment:fragment:1.6.2'
     
-    // Google API - using compatible versions for Android API 21+
+    // Google API - using latest stable versions
     implementation 'com.google.android.gms:play-services-auth:20.7.0'
-    implementation 'com.google.apis:google-api-services-sheets:v4-rev20220927-1.32.1'
-    implementation 'com.google.api-client:google-api-client-android:1.32.1'
-    implementation 'com.google.http-client:google-http-client-gson:1.39.2'
-    implementation 'com.google.http-client:google-http-client-android:1.39.2'
+    implementation 'com.google.apis:google-api-services-sheets:v4-rev20220927-2.0.0'
+    implementation 'com.google.api-client:google-api-client-android:2.0.0'
+    implementation 'com.google.http-client:google-http-client-gson:1.42.3'
+    implementation 'com.google.http-client:google-http-client-android:1.42.3'
     
     // CSV library for simple data export (Android compatible)
     implementation 'com.opencsv:opencsv:5.7.1'

@@ -22,15 +22,53 @@ The app includes:
 - Empty state when no messages are available
 - Floating action button for manual refresh
 
-## Installation & Setup
+## Setup Instructions
 
-1. Open the project in Android Studio
-2. Sync the project with Gradle files
-3. Build and run on an Android device (API level 21+)
-4. **Google Drive Setup**: 
-   - Sign in with your Google account when prompted
-   - Grant Google Drive access permissions
-   - The app will automatically create an Excel file named "ExpenseTracker_Data.xlsx" in your Google Drive
+### 1. Clone and Build
+```bash
+git clone <repository-url>
+cd expense-tracking-app
+```
+- Open in Android Studio
+- Sync Gradle files
+
+### 2. Google API Setup (Required for Google Sheets Integration)
+
+**Note: Each user will store data in their own Google Drive account**
+
+1. **Google Cloud Console Setup**
+   - Go to [Google Cloud Console](https://console.cloud.google.com/)
+   - Create a new project or select existing one
+   - Enable the **Google Sheets API**
+
+2. **Create OAuth 2.0 Credentials**
+   - Navigate to **APIs & Services** → **Credentials**
+   - Click **Create Credentials** → **OAuth 2.0 Client IDs**
+   - Select **Android** as application type
+   - Package name: `com.expensetracking.messagereader`
+   - Get SHA-1 certificate fingerprint:
+     ```bash
+     # For debug keystore (development)
+     keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+     
+     # For release keystore (production)
+     keytool -list -v -keystore /path/to/your/keystore.jks -alias your-alias
+     ```
+
+3. **Download Configuration**
+   - Download the `google-services.json` file
+   - Place it in the `app/` directory: `app/google-services.json`
+
+4. **Privacy & Data Storage**
+   - Each user authenticates with their own Google account
+   - SMS transaction data is stored in the user's personal Google Drive
+   - No data is shared between users or stored on external servers
+   - Users have full control over their data
+
+### 3. Install and Run
+- Connect an Android device (API 26+) or start an emulator
+- Run the app from Android Studio
+- Grant SMS and Google account permissions when prompted
 
 ## Permissions
 

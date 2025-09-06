@@ -5,7 +5,7 @@
 5    android:versionName="1.0" >
 6
 7    <uses-sdk
-8        android:minSdkVersion="21"
+8        android:minSdkVersion="26"
 9        android:targetSdkVersion="34" />
 10
 11    <!-- Permissions for reading SMS messages -->
@@ -53,7 +53,7 @@
 31        android:dataExtractionRules="@xml/data_extraction_rules"
 31-->D:\SoftwareDevelopment\DailyExpenseTracking\Applications\expense-tracking-app\app\src\main\AndroidManifest.xml:15:9-65
 32        android:debuggable="true"
-33        android:extractNativeLibs="true"
+33        android:extractNativeLibs="false"
 34        android:fullBackupContent="@xml/backup_rules"
 34-->D:\SoftwareDevelopment\DailyExpenseTracking\Applications\expense-tracking-app\app\src\main\AndroidManifest.xml:16:9-54
 35        android:icon="@mipmap/ic_launcher"
